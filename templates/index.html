@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cryptography Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Cryptography Security Tool</h1>
+
+    <form method="POST">
+        <input type="text" name="text" placeholder="Enter Text" required>
+        <button type="submit">Process</button>
+    </form>
+
+    {% if encrypted %}
+    <div class="result">
+        <h3>Encrypted Text</h3>
+        <p>{{ encrypted }}</p>
+
+        <h3>Decrypted Text</h3>
+        <p>{{ decrypted }}</p>
+
+        <h3>SHA-256 Hash</h3>
+        <p>{{ hashed }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
